@@ -1,0 +1,89 @@
+﻿@model IEnumerable<TiendaWeb.Models.Categoria>
+
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<style>
+    body {
+        background-color: #f4f8ff;
+    }
+
+    h2 {
+        color: #5a8dee;
+    }
+
+    .btn {
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 14px;
+    }
+
+    .btn-crear {
+        background-color: #7eaaff;
+    }
+
+    .btn-editar {
+        background-color: #a0c4ff;
+    }
+
+    .btn-eliminar {
+        background-color: #89b4fa;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    th {
+        background-color: #cfe2ff;
+        padding: 10px;
+    }
+
+    td {
+        padding: 8px;
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f6ff;
+    }
+</style>
+
+<h2>🌸 Lista de Categorías</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-crear">➕ Crear nueva categoría</a>
+</p>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Nombre</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-editar">
+                        ✏️ Editar
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-eliminar">
+                         Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

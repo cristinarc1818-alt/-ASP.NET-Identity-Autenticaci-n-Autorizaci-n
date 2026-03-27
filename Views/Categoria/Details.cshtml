@@ -1,0 +1,75 @@
+﻿@model TiendaWeb.Models.Categoria
+
+@{
+    ViewData["Title"] = "Detalle de Categoría";
+}
+
+<style>
+    body {
+        background-color: #f4f8ff;
+    }
+
+    h2 {
+        color: #5a8dee;
+    }
+
+    .card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 400px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    .dato {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+    .valor {
+        color: #5a8dee;
+        font-weight: bold;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-editar {
+        background-color: #7eaaff;
+    }
+
+    .btn-volver {
+        background-color: #a0c4ff;
+    }
+</style>
+
+<h2> Detalle de Categoría</h2>
+
+<div class="card">
+    <div class="dato">
+        <strong>ID:</strong> 
+        <span class="valor">@Model.Id</span>
+    </div>
+
+    <div class="dato">
+        <strong>Nombre:</strong> 
+        <span class="valor">@Model.Nombre</span>
+    </div>
+
+    <br />
+
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-editar">
+        ✏️ Editar
+    </a>
+
+    <a asp-action="Index" class="btn btn-volver">
+        ⬅ Volver
+    </a>
+</div>

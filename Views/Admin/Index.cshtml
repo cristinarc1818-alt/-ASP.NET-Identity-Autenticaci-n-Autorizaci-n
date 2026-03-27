@@ -1,0 +1,22 @@
+﻿@model IEnumerable<TiendaWeb.Models.ApplicationUser>
+
+<h2>👥 Usuarios</h2>
+
+<table border="1">
+    <tr>
+        <th>Email</th>
+        <th>Acciones</th>
+    </tr>
+
+@foreach (var user in Model)
+{
+    <tr>
+        <td>@user.Email</td>
+        <td>
+            <a asp-action="EditRoles" asp-route-id="@user.Id">
+                🔐 Roles
+            </a>
+        </td>
+    </tr>
+}
+</table>

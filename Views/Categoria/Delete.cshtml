@@ -1,0 +1,71 @@
+﻿@model TiendaWeb.Models.Categoria
+
+@{
+    ViewData["Title"] = "Eliminar Categoría";
+}
+
+<style>
+    body {
+        background-color: #f4f8ff;
+    }
+
+    h2 {
+        color: #5a8dee;
+    }
+
+    .card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 400px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    .texto {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+    .nombre {
+        color: #5a8dee;
+        font-weight: bold;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-eliminar {
+        background-color: #89b4fa;
+    }
+
+    .btn-cancelar {
+        background-color: #a0c4ff;
+    }
+</style>
+
+<h2> Eliminar Categoría</h2>
+
+<div class="card">
+    <h4>¿Estás seguro que deseas eliminar esta categoría?</h4>
+
+    <div class="texto">
+        <strong>Nombre:</strong> 
+        <span class="nombre">@Model.Nombre</span>
+    </div>
+
+    <br />
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-eliminar"> Eliminar</button>
+        <a asp-action="Index" class="btn btn-cancelar">⬅ Cancelar</a>
+    </form>
+</div>

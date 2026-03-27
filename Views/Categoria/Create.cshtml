@@ -1,0 +1,78 @@
+﻿@model TiendaWeb.Models.Categoria
+
+@{
+    ViewData["Title"] = "Crear Categoría";
+}
+
+<style>
+    body {
+        background-color: #f4f8ff;
+    }
+
+    h2 {
+        color: #5a8dee;
+    }
+
+    .card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        width: 400px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #5a8dee;
+    }
+
+    input {
+        width: 100%;
+        padding: 6px;
+        margin-top: 5px;
+        border: 1px solid #cfe2ff;
+        border-radius: 5px;
+    }
+
+    .text-danger {
+        color: red;
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-guardar {
+        background-color: #7eaaff;
+    }
+
+    .btn-volver {
+        background-color: #a0c4ff;
+    }
+</style>
+
+<h2>➕ Crear Categoría</h2>
+
+<div class="card">
+    <form asp-action="Create">
+
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+
+        <br /><br />
+
+        <button type="submit" class="btn btn-guardar">💾 Guardar</button>
+        <a asp-action="Index" class="btn btn-volver">⬅ Volver</a>
+
+    </form>
+</div>
